@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Misiones Nyan Cat ✨</title>
+    <!-- Importa la fuente Pixelada -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-pink: #ff00de;
+            --color-blue: #003366;
+            --color-yellow: #fff200;
+            --color-red: #ff4040;
+            --background-dark: #1a0033;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--background-dark);
+            font-family: 'Press Start 2P', cursive;
+            color: white;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Estrellas de fondo animadas (Pixel Art Space) */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: moveStars 4s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveStars {
+            from {background-position: 0 0;}
+            to {background-position: -200px 200px;}
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 400px; /* Ancho máximo para móvil */
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: var(--color-yellow);
+            text-shadow: 3px 3px 0px var(--color-pink);
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 0.6rem;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        /* Contenedor del Desafío (Cartel de Revelación) */
+        #challenge-box {
+            background: linear-gradient(90deg, #ff4040, #ffa500, #fff200, #00ff40, #003366, #4b0082); /* Arcoíris */
+            padding: 10px;
+            margin-bottom: 40px;
+            width: 90%;
+            max-width: 350px;
+            box-shadow: 0 0 20px var(--color-pink);
+            animation: pulse 1.5s infinite alternate;
+            opacity: 0; /* Inicialmente oculto */
+            transition: opacity 0.3s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 10px var(--color-pink); }
+            100% { box-shadow: 0 0 30px var(--color-pink); }
+        }
+
+        #challenge-text {
+            background-color: var(--color-blue);
+            color: var(--color-yellow);
+            padding: 25px 15px 15px 15px; /* Más espacio arriba */
+            font-size: 0.8rem;
+            min-height: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+        }
+
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        /* Botón Mágico */
+        #generate-button {
+            background-color: var(--color-pink);
+            border: 4px solid var(--color-yellow);
+            color: white;
+            font-family: 'Press Start 2P', cursive;
+            padding: 15px 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 6px 6px 0px #8b007a;
+            transition: transform 0.1s;
+        }
+
+        #generate-button:active {
+            transform: translate(4px, 4px);
+            box-shadow: 2px 2px 0px #8b007a;
+        }
+
+        /* Botón de Misión Cumplida (Pequeño y en la parte inferior del desafío) */
+        #complete-button {
+            background-color: var(--color-green);
+            border: 3px solid var(--color-yellow);
+            color: var(--color-blue);
+            font-family: 'Press Start 2P', cursive;
+            padding: 8px 15px;
+            font-size: 0.6rem;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 3px 3px 0px #006400;
+            transition: transform 0.1s;
+        }
+
+        #complete-button:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #006400;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars"></div>
+
+    <div class="container">
+        <h1>🌌 Generador de Misiones Cósmicas 🌌</h1>
+        <!-- CAMBIO: Ahora incluye a Cata -->
+        <p>¡Cata, toca el botón mágico para recibir tu misión Nyan Cat instantánea y comienza tu aventura cósmica!</p>
+
+        <div id="challenge-box">
+            <div id="challenge-text">
+                <!-- El desafío se insertará aquí -->
+                <span id="challenge-icon" class="icon">✨</span>
+                <span id="challenge-title">¡Pulsa el botón para tu misión!</span>
+                <button id="complete-button" class="hidden" onclick="completeChallenge()">¡MISIÓN CUMPLIDA! ✅</button>
+            </div>
+        </div>
+
+        <button id="generate-button" onclick="generateChallenge()">✨ MISIÓN CÓSMICA ✨</button>
+    </div>
+
+    <script>
+        // Lista completa de desafíos con iconos temáticos
+        const challenges = [
+            // Desafíos originales
+            { icon: "🚀", text: "Saltá como Nyan Cat 5 veces" },
+            { icon: "🌈", text: "Hacé un arcoíris con tus manos" },
+            { icon: "🏃", text: "Corré en tu lugar por 3 segundos" },
+            { icon: "🐱", text: "Gritá “Nyaaa!” como un gatito espacial" },
+            { icon: "🌟", text: "Hacé una pose de estrella brillante" },
+            { icon: "💫", text: "Girate como un cometa" },
+            
+            // Nuevos Desafíos Agregados
+            { icon: "🤖", text: "Hacé 3 pasitos de robot pixelado" },
+            { icon: "👣", text: "Camina en puntitas como un gato espacial" },
+            { icon: "🎶", text: "Hacé un mini baile de colores" },
+            { icon: "🔄", text: "Girate dos veces como un cometa feliz" },
+            { icon: "🕊️", text: "Mové los brazos como si volaras por el espacio" },
+            { icon: "☁️", text: "Hacé tu salto más suave de nube" },
+            { icon: "🗣️", text: "Decí “Nyan-Nyan” con voz de gatito feliz" },
+            { icon: "💃", text: "Mové tu colita imaginaria" },
+            { icon: "✨", text: "Hacé un maullido mágico" },
+            { icon: "🐾", text: "Caminá en cuatro patas por 3 segundos" },
+            { icon: "🦸", text: "Imitá una pose de Nyan Cat volando" },
+            { icon: "😻", text: "Hacé tu mejor cara de gatito píxel" },
+            { icon: "👆", text: "Activá tus “poderes pixelados” tocando tu nariz" },
+            { icon: "🌠", text: "Pedí un deseo estelar" },
+            { icon: "❤️", text: "Tocá tu corazón y decí “Magia activada”" },
+            { icon: "✍️", text: "Dibujá un arcoíris imaginario con tu dedo en el aire" },
+            { icon: "🖐️", text: "Hacé aparecer una “estrella invisible”" },
+            { icon: "🔆", text: "Hacé tu brillo más fuerte (sonrisa + manos arriba)" },
+            { icon: "🫂", text: "Abrazá a alguien con un “abrazo arcoíris”" },
+            { icon: "🫶", text: "Hacé un corazón con tus manos" },
+            { icon: "😊", text: "Mostrá tu “carita dulce galáctica”" },
+            { icon: "💖", text: "Hacé un gesto de ternura cósmica" },
+            { icon: "💭", text: "Compartí un pensamiento feliz" },
+            { icon: "🎨", text: "Inventá un nuevo color del arcoíris" },
+            { icon: "💪", text: "Decí qué superpoder elegirías hoy" }
+        ];
+
+        const challengeBox = document.getElementById('challenge-box');
+        const challengeIconElement = document.getElementById('challenge-icon');
+        const challengeTitleElement = document.getElementById('challenge-title');
+        const generateButton = document.getElementById('generate-button');
+        const completeButton = document.getElementById('complete-button');
+        let currentChallenge = null;
+
+        function generateChallenge() {
+            // 0. Ocultar el desafío anterior y el botón de completado
+            challengeBox.style.opacity = 0;
+            completeButton.classList.add('hidden');
+            generateButton.disabled = true;
+
+            // 1. Seleccionar un desafío aleatorio
+            const randomIndex = Math.floor(Math.random() * challenges.length);
+            currentChallenge = challenges[randomIndex];
+
+            // Simular un breve parpadeo o revelación mágica (300ms)
+            setTimeout(() => {
+                // 2. Mostrar el desafío en el contenedor de texto
+                challengeIconElement.textContent = currentChallenge.icon;
+                challengeTitleElement.textContent = currentChallenge.text;
+
+                // 3. Revelar el cartel y habilitar el botón de completar
+                challengeBox.style.opacity = 1;
+                completeButton.classList.remove('hidden');
+                generateButton.disabled = false;
+                
+                // 4. Cambiar el texto del botón
+                generateButton.textContent = '¡OTRA MISIÓN! 🔄';
+
+                console.log(`Misión Generada: ${currentChallenge.text}`);
+            }, 300); // 300ms de "anticipación"
+
+        }
+
+        function completeChallenge() {
+            // Ocultar la misión actual y el botón
+            challengeBox.style.opacity = 0;
+            completeButton.classList.add('hidden');
+            
+            // Mostrar mensaje de éxito temporalmente
+            challengeIconElement.textContent = '🥳';
+            challengeTitleElement.textContent = '¡MISIÓN CUMPLIDA! ¡GENIAL!';
+            
+            // Mostrar el mensaje de éxito por un momento antes de permitir generar otro
+            setTimeout(() => {
+                challengeBox.style.opacity = 1;
+                generateButton.textContent = 'SIGUIENTE MISIÓN ✨';
+                
+                // Ocultar el mensaje después de 2 segundos para que el botón de generar vuelva a ser el foco
+                setTimeout(() => {
+                    challengeBox.style.opacity = 0;
+                    challengeIconElement.textContent = '💖';
+                    challengeTitleElement.textContent = 'Lista para la siguiente aventura.';
+                    challengeBox.style.opacity = 1;
+                }, 2000);
+
+            }, 300);
+            
+            console.log("Misión marcada como completada.");
+        }
+        
+        // Inicializar al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+             challengeBox.style.opacity = 1;
+        });
+    </script>
+</body>
+</html>
